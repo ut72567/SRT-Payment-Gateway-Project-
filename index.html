@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SRT Payment Gateway</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      color:white;
+    }
+
+    .box{
+      width:350px;
+      background:#1e293b;
+      padding:25px;
+      border-radius:18px;
+      box-shadow:0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:20px;
+      color:#38bdf8;
+    }
+
+    input{
+      width:100%;
+      padding:14px;
+      border:none;
+      outline:none;
+      border-radius:10px;
+      margin-top:10px;
+      background:#334155;
+      color:white;
+      font-size:16px;
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      margin-top:20px;
+      background:#38bdf8;
+      color:black;
+      font-weight:bold;
+      cursor:pointer;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    button:hover{
+      opacity:0.8;
+    }
+
+    .upiBox{
+      margin-top:20px;
+      background:#0f172a;
+      padding:12px;
+      border-radius:10px;
+      word-break:break-all;
+      font-size:14px;
+    }
+
+    .footer{
+      text-align:center;
+      margin-top:15px;
+      font-size:13px;
+      color:#94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+
+    <h1>SRT PAY</h1>
+
+    <input type="number" id="amount" placeholder="Enter Amount">
+
+    <button onclick="payNow()">Pay Now</button>
+
+    <div class="upiBox" id="upiText">
+      UPI Link will appear here
+    </div>
+
+    <div class="footer">
+      Secure UPI Payment Gateway
+    </div>
+
+  </div>
+
+  <script>
+
+    function payNow(){
+
+      let amount = document.getElementById("amount").value;
+
+      if(amount == "" || amount <= 0){
+        alert("Enter valid amount");
+        return;
+      }
+
+      let upiID = "srt725bot@ptyes";
+      let name = "SRT SHOP";
+
+      let txn = "TXN" + Date.now();
+
+      let upiLink =
+      `upi://pay?pa=${upiID}&pn=${name}&am=${amount}&cu=INR&tn=${txn}`;
+
+      document.getElementById("upiText").innerHTML = upiLink;
+
+      window.location.href = upiLink;
+
+    }
+
+  </script>
+
+</body>
+</html>
